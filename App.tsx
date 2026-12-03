@@ -92,30 +92,10 @@ export default function App() {
  onSupprimer={supprimer}
  />
  )}
- ListHeaderComponent={
- <View style={styles.entete}>
- <Text style={styles.titre}>CampusTasks+</Text>
- <Text style={styles.sousTitre}>Mes tâches universitaires</Text>
- <TextInput
- accessibilityLabel="Titre de la tâche"
- placeholder="Ex. : Réviser JSX"
- value={saisie}
- onChangeText={setSaisie}
-style={styles.champ} />
-<Pressable
- accessibilityRole="button"
- onPress={ajouterTache}
- style={styles.bouton}
- >
- <Text style={styles.texteBouton}>Ajouter la tâche</Text> </Pressable>
- {message.length > 0 && (
- <Text style={styles.message}>{message}</Text>
- )}
- <Text style={styles.compteur}>
- Tâches restantes : {restantes} / {taches.length}
- </Text> </View>}
+ /*Texte affiché quand la liste est vide*/
 ListEmptyComponent={ <Text style={styles.vide}>Aucune tâche pour le moment.</Text> }
  contentContainerStyle={styles.contenu}
+ /* Permet d'appuyer sur les boutons sans fermer d'abord le clavier*/
  keyboardShouldPersistTaps="handled" /> </View> ); }
  const styles = StyleSheet.create({ page: { flex: 1, backgroundColor: "#F2F7FD", paddingTop: 45 },
   contenu: { paddingHorizontal: 18, paddingBottom: 32 },
